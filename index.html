@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blinx — marketing, vendas e conteúdo numa operação só</title>
+  <meta name="description" content="Estratégia, conteúdo, tráfego pago, comercial e audiovisual numa operação só. A Blinx transforma posicionamento em receita.">
+  <meta name="theme-color" content="#161412">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e o fundo ligam aqui, antes de qualquer arquivo; a folha
+       do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Nada transiciona até a página assentar. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = new URLSearchParams(location.search).get('tema');
+      if (t === 'azul' || t === 'verde') d.dataset.tema = t;
+    })();
+  </script>
+  <style>html{background:#0e0d0c}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-CPOyuu0m.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4d8L1t9.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- o logo oficial da Blinx, em vetor: usado na nav, no hero e no rodapé (<svg class="logo"><use href="#logo-blinx"/></svg>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-blinx" viewBox="0 0 164.8 62.95"><g fill="currentColor" fill-rule="evenodd"><path d="M0 3.45H10.3V26.75L12.2 24.64A20.8 20.8 0 1 1 12.2 61.86L10.3 59.75V62.95H0ZM10.3 43.25A11.2 11.2 0 1 0 32.7 43.25A11.2 11.2 0 1 0 10.3 43.25Z"/><path d="M46.7 3.45H56.5V50.05C56.5 53.65 58.6 55.05 62.5 55.05V62.95H53.7C49.8 62.95 46.7 59.85 46.7 55.95Z"/><path d="M66.7 23.45H77.2V62.95H66.7Z"/><path d="M61.75 10.2A10.2 10.2 0 1 1 82.15 10.2A10.2 10.2 0 1 1 61.75 10.2ZM64.95 10.2A7 7 0 1 0 78.95 10.2A7 7 0 1 0 64.95 10.2Z"/><path d="M84.7 23.45H94.4V26.45L96.4 23.62A18.75 18.7 0 0 1 122.2 40.95V62.95H111.9V40.95A8.75 9.6 0 0 0 94.4 40.95V62.95H84.7Z"/><path d="M125 23.45H136.3L164.8 62.95H153.2Z"/><path d="M152.9 23.45H164.2L136.3 62.95H124.7Z"/></g></symbol>
+  </svg>
+
+  <!-- camada fixa do globo: atrás do conteúdo, na frente das palavras gigantes -->
+  <canvas class="globo" aria-hidden="true"></canvas>
+  <!-- Os pontos que acendem no globo (src/motion/globo.js), em latitude e longitude; o nome é só para quem edita.
+       Quantos quiser (de 4 a 30 ficam bem). data-cai e data-assume: na frase "Uma para, outra assume.", o ponto que
+       apaga e o vizinho que brilha mais (a posição na lista, contando do 0). data-voa: o ponto que se solta do globo
+       e pousa no ".com" da busca. -->
+  <ol class="globo__regioes" hidden data-cai="3" data-assume="5" data-voa="0">
+    <li data-lat="-20.82" data-lon="-49.38">São José do Rio Preto</li>
+    <li data-lat="-22.73" data-lon="-47.65">Piracicaba</li>
+    <li data-lat="-23.55" data-lon="-46.63">São Paulo</li>
+    <li data-lat="-25.43" data-lon="-49.27">Curitiba</li>
+    <li data-lat="-27.60" data-lon="-48.55">Florianópolis</li>
+    <li data-lat="-30.03" data-lon="-51.23">Porto Alegre</li>
+  </ol>
+  <!-- o ponto que se solta do globo e vira o cursor da busca -->
+  <span class="ponto-voo" aria-hidden="true"></span>
+
+  <header class="nav" data-nav>
+  <nav class="nav__grupo nav__grupo--esq" aria-label="Seções">
+    <a class="link" href="#planos">Frentes</a>
+    <a class="link" href="#regioes">Onde atendemos</a>
+    <a class="link" href="#migracao">Diagnóstico</a>
+    <a class="link" href="#suporte">Comercial</a>
+  </nav>
+  <a class="nav__marca" href="#topo" aria-label="Blinx, voltar ao topo"><span class="nav__ponto" aria-hidden="true"></span><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg></a>
+  <div class="nav__grupo nav__grupo--dir">
+    <a class="link" href="#assessor">Blinx Assessor</a>
+    <a class="link" href="#contato">Falar com a Blinx</a>
+  </div>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="rola" data-texto="Menu">Menu</span></button>
+</header>
+
+<!-- o menu de tela cheia do celular (abre pelo botão Menu da nav) -->
+<div class="menu" id="menu" hidden>
+  <nav class="menu__links" aria-label="Menu">
+    <a class="menu__link" href="#planos"><span>Frentes</span></a>
+    <a class="menu__link" href="#regioes"><span>Onde atendemos</span></a>
+    <a class="menu__link" href="#migracao"><span>Diagnóstico</span></a>
+    <a class="menu__link" href="#suporte"><span>Comercial</span></a>
+    <a class="menu__link" href="#contato"><span>Contato</span></a>
+  </nav>
+  <div class="menu__pe">
+    <a class="link" href="#assessor">Blinx Assessor</a>
+    <a class="botao" href="#contato"><span class="rola" data-texto="Falar com a Blinx">Falar com a Blinx</span></a>
+  </div>
+</div>
+
+
+  <main id="conteudo">
+
+    <!-- 1. HERO -->
+<section class="hero" id="topo" data-secao="hero">
+  <p class="palavra hero__palavra" aria-hidden="true" data-palavra><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg></p>
+  <h1 class="hero__lead">
+    <span class="linha"><span>Posicionamento</span></span>
+    <span class="linha"><span>premium que vira</span></span>
+    <span class="linha"><span>receita.</span></span>
+  </h1>
+  <p class="hero__preco">
+    <span class="linha"><span>Conteúdo, tráfego,</span></span>
+    <span class="linha"><span>comercial e vídeo</span></span>
+  </p>
+  <div class="hero__acoes">
+    <a class="botao" href="#migracao"><span class="rola" data-texto="Pedir diagnóstico">Pedir diagnóstico</span></a>
+    <a class="botao-seta" href="#planos" aria-label="Ver as frentes">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+    </a>
+  </div>
+</section>
+
+
+    <!-- 2. ONDE ATENDEMOS: o globo fica no meio e as frases passam pelos lados -->
+<section class="regioes" id="regioes" data-secao="regioes">
+  <div class="regioes__bloco regioes__bloco--a" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Perto de</span></span>
+      <span class="linha"><span>quem compra.</span></span>
+    </h2>
+    <p class="corpo">Atendemos marcas do interior de São Paulo ao Sul do país. Captação presencial quando o projeto pede; o resto, com a mesma equipe, a distância.</p>
+  </div>
+  <div class="regioes__bloco regioes__bloco--b" data-revela data-falha>
+    <h2 class="titulo">
+      <span class="linha"><span>Lead parado?</span></span>
+      <span class="linha"><span>O time assume.</span></span>
+    </h2>
+    <p class="corpo">O conteúdo atrai, o tráfego traz e o comercial fecha. Uma frente puxa a outra, e nenhum contato fica esperando.</p>
+  </div>
+</section>
+
+
+    <!-- 4. SERVIÇOS: as cinco frentes lado a lado, cada uma com os módulos do que entrega embaixo -->
+<section class="servicos" id="planos" data-secao="servicos">
+  <div class="servicos__topo" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Escolha</span></span>
+      <span class="linha"><span>por onde começar.</span></span>
+    </h2>
+    <p class="corpo">Cinco frentes que funcionam sozinhas ou juntas: o conteúdo atrai, o tráfego traz, o comercial fecha.</p>
+  </div>
+
+  <div class="servicos__grade">
+    <article class="frente" style="--c:0" data-revela>
+      <h3 class="frente__nome"><span class="linha"><span>Redes</span></span></h3>
+      <p class="frente__lede">Autoridade que alimenta o resto.</p>
+      <ul class="frente__modulos" role="list">
+        <li class="modulo" style="--m:0"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Planejamento e calendário editorial</span></li>
+        <li class="modulo" style="--m:1"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Roteiros para Reels e YouTube</span></li>
+        <li class="modulo" style="--m:2"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Direção criativa e de arte</span></li>
+        <li class="modulo" style="--m:3"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Edição e design das peças</span></li>
+        <li class="modulo" style="--m:4"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Gestão das redes</span></li>
+      </ul>
+    </article>
+    <article class="frente" style="--c:1" data-revela>
+      <h3 class="frente__nome"><span class="linha"><span>Tráfego</span></span></h3>
+      <p class="frente__lede">Demanda para cada objetivo.</p>
+      <ul class="frente__modulos" role="list">
+        <li class="modulo" style="--m:0"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Campanhas no Meta e no Google</span></li>
+        <li class="modulo" style="--m:1"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Segmentação por público</span></li>
+        <li class="modulo" style="--m:2"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Teste contínuo de anúncios</span></li>
+        <li class="modulo" style="--m:3"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Custo por lead e por venda</span></li>
+        <li class="modulo" style="--m:4"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Otimização toda semana</span></li>
+      </ul>
+    </article>
+    <article class="frente" style="--c:2" data-revela>
+      <h3 class="frente__nome"><span class="linha"><span>Vendas</span></span></h3>
+      <p class="frente__lede">Cada lead vira conversa.</p>
+      <ul class="frente__modulos" role="list">
+        <li class="modulo" style="--m:0"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">SDR e closer dedicados</span></li>
+        <li class="modulo" style="--m:1"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Atendimento rápido no WhatsApp</span></li>
+        <li class="modulo" style="--m:2"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">CRM com funis separados</span></li>
+        <li class="modulo" style="--m:3"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Quebra de objeções e fechamento</span></li>
+        <li class="modulo" style="--m:4"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Relatório de conversão</span></li>
+      </ul>
+    </article>
+    <article class="frente" style="--c:3" data-revela>
+      <h3 class="frente__nome"><span class="linha"><span>Vídeo</span></span></h3>
+      <p class="frente__lede">Vídeo como ativo do negócio.</p>
+      <ul class="frente__modulos" role="list">
+        <li class="modulo" style="--m:0"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Captação de rotina</span></li>
+        <li class="modulo" style="--m:1"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Captação de eventos</span></li>
+        <li class="modulo" style="--m:2"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Documentários de bastidores</span></li>
+        <li class="modulo" style="--m:3"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Gravação de cursos</span></li>
+        <li class="modulo" style="--m:4"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Edição cinematográfica</span></li>
+      </ul>
+    </article>
+    <article class="frente" style="--c:4" data-revela>
+      <h3 class="frente__nome"><span class="linha"><span>Sites</span></span></h3>
+      <p class="frente__lede">Páginas que vendem.</p>
+      <ul class="frente__modulos" role="list">
+        <li class="modulo" style="--m:0"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Sites premium</span></li>
+        <li class="modulo" style="--m:1"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Landing pages</span></li>
+        <li class="modulo" style="--m:2"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Pixel e API de Conversões</span></li>
+        <li class="modulo" style="--m:3"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Catálogo sem erros</span></li>
+        <li class="modulo" style="--m:4"><span class="modulo__ponto" aria-hidden="true"></span><span class="modulo__texto">Sacolinha do Instagram</span></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="servicos__pe" data-revela>
+    <p class="corpo">Contrato fixo por frente ou em parceria, com a Blinx crescendo junto. Valores sob consulta; verba de mídia paga direto às plataformas.</p>
+    <a class="botao" href="#migracao"><span class="rola" data-texto="Pedir diagnóstico">Pedir diagnóstico</span></a>
+  </div>
+</section>
+
+
+    <!-- 5. DIAGNÓSTICO: a foto à esquerda, esfumada no preto; texto e formulário à direita, para onde ela olha -->
+<section class="migracao" id="migracao" data-secao="migracao">
+  <figure class="foto migracao__foto">
+    <picture>
+      <source media="(max-width: 760px)" srcset="img/migracao-vertical-800.webp 800w, img/migracao-vertical-1200.webp 1200w" sizes="100vw">
+      <img src="./img/migracao-1800.webp" srcset="img/migracao-1100.webp 1100w, img/migracao-1800.webp 1800w, img/migracao-2400.webp 2400w" sizes="(max-width: 760px) 100vw, 62vw" width="2400" height="1340" alt="Diretor criativo à noite, analisando um gráfico de resultados no monitor, com uma câmera Sony sobre a mesa" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <div class="migracao__conteudo">
+    <div class="migracao__texto" data-revela>
+      <h2 class="titulo">
+        <span class="linha"><span>O primeiro passo</span></span>
+        <span class="linha"><span>é um diagnóstico.</span></span>
+      </h2>
+      <p class="corpo">Conte onde sua marca está hoje. A gente devolve as frentes que fazem sentido e por onde começar.</p>
+    </div>
+    <form class="linha-form" novalidate data-migracao data-revela data-whatsapp="5519992890498">
+      <label class="campo">
+        <span class="campo__rotulo">Site ou Instagram</span>
+        <input class="campo__input" name="site" type="text" data-vazio="Diga onde encontramos sua marca." data-ruim="Confira o endereço (ex.: suamarca.com.br)." autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="@suamarca">
+        <span class="campo__linha" aria-hidden="true"></span>
+        <span class="campo__erro" aria-live="polite"></span>
+      </label>
+      <label class="campo">
+        <span class="campo__rotulo">Seu e-mail</span>
+        <input class="campo__input" name="email" type="email" data-vazio="Precisamos do seu e-mail." data-ruim="Esse e-mail parece incompleto." autocomplete="email" placeholder="voce@email.com">
+        <span class="campo__linha" aria-hidden="true"></span>
+        <span class="campo__erro" aria-live="polite"></span>
+      </label>
+      <button class="botao" type="submit"><span class="rola" data-texto="Pedir diagnóstico">Pedir diagnóstico</span></button>
+      <p class="linha-form__ok" role="status"><span class="ponto" aria-hidden="true"></span><span>Pedido pronto no WhatsApp. Se não abriu, chame no (19) 99289-0498 ou escreva de <b data-email-ok></b> para jjluuis@icloud.com.</span></p>
+    </form>
+  </div>
+</section>
+
+
+    <!-- 7. COMERCIAL: a hora de quem visita, porque o cliente compra a qualquer hora -->
+<section class="suporte" id="suporte" data-secao="suporte">
+  <figure class="foto suporte__foto">
+    <picture>
+      <source media="(max-width: 760px)" srcset="img/suporte-vertical-800.webp 800w, img/suporte-vertical-1200.webp 1200w" sizes="100vw">
+      <img src="./img/suporte-1600.webp" srcset="img/suporte-1000.webp 1000w, img/suporte-1600.webp 1600w, img/suporte-2200.webp 2200w" sizes="64vw" width="2200" height="1229" alt="Vendedora com fone sem fio e celular, atendendo um cliente à noite, com luz quente" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <div class="suporte__conteudo">
+    <div class="numero numero--c" data-numero>
+      <p class="numero__valor suporte__relogio" data-relogio><span data-h>23</span><span class="suporte__dois">:</span><span data-m>41</span></p>
+      <p class="numero__legenda" data-relogio-legenda>é a hora aí.</p>
+    </div>
+    <div class="suporte__texto" data-revela>
+      <h2 class="titulo">
+        <span class="linha"><span>Cliente compra</span></span>
+        <span class="linha"><span>a qualquer hora.</span></span>
+      </h2>
+      <p class="corpo">Por isso o comercial da Blinx atende rápido no WhatsApp, com CRM e funis separados, e cada lead vira matrícula, venda ou reunião.</p>
+      <a class="botao" href="https://wa.me/5519992890498" target="_blank" rel="noopener"><span class="rola" data-texto="Falar com o comercial">Falar com o comercial</span></a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- 7½. BLINX ASSESSOR: o produto da casa, com as telas desenhadas em vetor (nítidas em qualquer resolução) nas cores reais do app.
+     Os números são ilustrativos. -->
+<section class="assessor" id="assessor" data-secao="assessor">
+  <div class="assessor__texto" data-revela>
+    <p class="assessor__selo"><span class="ponto ponto--vivo" aria-hidden="true"></span>Produto Blinx</p>
+    <h2 class="titulo">
+      <span class="linha"><span>Controle financeiro</span></span>
+      <span class="linha"><span>com Blinx Intelligence.</span></span>
+    </h2>
+    <p class="corpo">O Blinx Assessor anota cada gasto que você manda pelo WhatsApp, separa por categoria e mostra o mês inteiro num painel: saldo, ritmo, faturas e onde o dinheiro foi.</p>
+    <ul class="assessor__planos" role="list">
+      <li><span>WhatsApp</span><b>R$ 9,90<small>/mês</small></b></li>
+      <li><span>Completo</span><b>R$ 19,90<small>/mês</small></b></li>
+    </ul>
+    <div class="assessor__acoes">
+      <a class="botao" href="https://blinxassessor.up.railway.app" target="_blank" rel="noopener"><span class="rola" data-texto="Testar 7 dias grátis">Testar 7 dias grátis</span></a>
+      <p class="assessor__obs">Sem cartão. Pessoal e empresa separados.</p>
+    </div>
+  </div>
+
+  <div class="assessor__palco" data-revela data-assessor aria-label="Telas do Blinx Assessor com dados ilustrativos" role="img">
+    <div class="telas" data-telas>
+    <div class="painel tela is-ativa" data-tela="Painel">
+      <div class="painel__topo">
+        <span class="painel__marca"><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg><em>Painel</em></span>
+        <span class="painel__mes">‹ Novembro 2026 ›</span>
+      </div>
+      <div class="painel__grade">
+        <div class="cartao cartao--saldo">
+          <p class="cartao__rotulo">Saldo em conta</p>
+          <p class="cartao__grande metal" data-conta="8420.35">R$ 8.420,35</p>
+          <div class="saldo__linhas">
+            <p><span>Entradas</span><b class="is-entrada" data-conta="6150">R$ 6.150,00</b></p>
+            <p><span>Gastos</span><b data-conta="3284.90">R$ 3.284,90</b></p>
+            <p><span>Saldo do mês</span><b class="is-entrada" data-conta="2865.10" data-sinal="+">+ R$ 2.865,10</b></p>
+          </div>
+        </div>
+        <div class="cartao cartao--ritmo">
+          <div class="cartao__cab"><p class="cartao__rotulo">Gasto em novembro</p><p class="cartao__tag">dia a dia</p></div>
+          <p class="cartao__medio metal" data-conta="3284.90">R$ 3.284,90</p>
+          <svg class="ritmo" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="ritmo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cacf" stop-opacity=".28"/><stop offset="1" stop-color="#c9cacf" stop-opacity="0"/></linearGradient></defs>
+            <line class="ritmo__media" x1="8" x2="592" y1="33.6" y2="33.6"/>
+            <path class="ritmo__area" d="M8.0 149.0 L28.1 147.3 L48.3 141.5 L68.4 140.7 L88.6 120.4 L108.7 119.6 L128.8 112.8 L149.0 111.6 L169.1 110.7 L189.2 90.9 L209.4 80.8 L229.5 80.8 L249.7 79.6 L269.8 77.0 L289.9 64.5 L310.1 63.6 L330.2 57.8 L350.3 52.0 L370.5 51.1 L390.6 48.6 L410.8 47.8 L430.9 46.6 L451.0 40.8 L471.2 40.8 L491.3 34.0 L511.4 23.8 L531.6 23.0 L551.7 20.5 L571.9 19.7 L592.0 19.0 L592.0 162 L8.0 162 Z"/>
+            <path class="ritmo__linha" d="M8.0 149.0 L28.1 147.3 L48.3 141.5 L68.4 140.7 L88.6 120.4 L108.7 119.6 L128.8 112.8 L149.0 111.6 L169.1 110.7 L189.2 90.9 L209.4 80.8 L229.5 80.8 L249.7 79.6 L269.8 77.0 L289.9 64.5 L310.1 63.6 L330.2 57.8 L350.3 52.0 L370.5 51.1 L390.6 48.6 L410.8 47.8 L430.9 46.6 L451.0 40.8 L471.2 40.8 L491.3 34.0 L511.4 23.8 L531.6 23.0 L551.7 20.5 L571.9 19.7 L592.0 19.0" pathLength="1"/>
+            <circle class="ritmo__fim" cx="592.0" cy="19.0" r="4.5"/>
+          </svg>
+          <p class="ritmo__legenda"><span><i class="l1"></i>Novembro</span><span><i class="l2"></i>Média dos 6 meses</span></p>
+        </div>
+        <div class="cartao cartao--cats">
+          <p class="cartao__rotulo">Gastos por categoria</p>
+          <ul class="cats" role="list">
+            <li class="cat" style="--cor:#a855f7;--p:100.0%;--i:0"><span class="cat__nome"><i></i>Casa</span><span class="cat__valor">R$ 1.020,00</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#84cc16;--p:82.6%;--i:1"><span class="cat__nome"><i></i>Mercado</span><span class="cat__valor">R$ 842,30</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#f59e0b;--p:50.7%;--i:2"><span class="cat__nome"><i></i>Restaurantes</span><span class="cat__valor">R$ 516,80</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#38bdf8;--p:38.2%;--i:3"><span class="cat__nome"><i></i>Transporte</span><span class="cat__valor">R$ 389,40</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#f43f5e;--p:34.1%;--i:4"><span class="cat__nome"><i></i>Saúde</span><span class="cat__valor">R$ 347,70</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#ec4899;--p:16.5%;--i:5"><span class="cat__nome"><i></i>Assinaturas</span><span class="cat__valor">R$ 168,70</span><span class="cat__barra"><span></span></span></li>
+          </ul>
+        </div>
+        <div class="cartao cartao--lanc">
+          <p class="cartao__rotulo">Lançamentos</p>
+          <ul class="lancs" role="list">
+            <li class="lanc" style="--cor:#38bdf8;--i:0"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Posto de combustível</b><small>Transporte · Hoje</small></span><span class="lanc__valor">− R$ 45,00</span></li>
+            <li class="lanc" style="--cor:#f59e0b;--i:1"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Padaria</b><small>Restaurantes · Hoje</small></span><span class="lanc__valor">− R$ 18,50</span></li>
+            <li class="lanc" style="--cor:#4ade9a;--i:2"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Pix recebido</b><small>Entrada · Ontem</small></span><span class="lanc__valor is-entrada">+ R$ 1.250,00</span></li>
+            <li class="lanc" style="--cor:#84cc16;--i:3"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Supermercado</b><small>Mercado · Ontem</small></span><span class="lanc__valor">− R$ 214,60</span></li>
+            <li class="lanc" style="--cor:#ec4899;--i:4"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Streaming</b><small>Assinaturas · Ontem</small></span><span class="lanc__valor">− R$ 55,90</span></li>
+            <li class="lanc" style="--cor:#f43f5e;--i:5"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Farmácia</b><small>Saúde · 28 nov</small></span><span class="lanc__valor">− R$ 87,40</span></li>
+          </ul>
+        </div>
+        <div class="cartao cartao--meses">
+          <p class="cartao__rotulo">Últimos 6 meses</p>
+          <ul class="meses" role="list">
+            <li class="mes" style="--h:76%;--i:0"><span class="mes__barra"></span><small>jun</small></li>
+            <li class="mes" style="--h:82%;--i:1"><span class="mes__barra"></span><small>jul</small></li>
+            <li class="mes" style="--h:95%;--i:2"><span class="mes__barra"></span><small>ago</small></li>
+            <li class="mes" style="--h:87%;--i:3"><span class="mes__barra"></span><small>set</small></li>
+            <li class="mes" style="--h:100%;--i:4"><span class="mes__barra"></span><small>out</small></li>
+            <li class="mes is-atual" style="--h:92%;--i:5"><span class="mes__barra"></span><small>nov</small></li>
+          </ul>
+        </div>
+        <div class="painel__vazio" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="painel tela" data-tela="Bancos">
+      <div class="painel__topo">
+        <span class="painel__marca"><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg><em>Bancos e cartões</em></span>
+        <span class="painel__mes"><i class="vivo"></i> Open Finance · sincronizado 19:40</span>
+      </div>
+      <div class="painel__grade painel__grade--bancos">
+        <div class="cartao cartao--contas">
+          <p class="cartao__rotulo">Bancos conectados</p>
+          <ul class="contas" role="list">
+            <li class="conta" style="--i:0"><span class="conta__icone">PF</span><span class="conta__txt"><b>Conta pessoal</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal">R$ 5.240,12</span></li>
+            <li class="conta" style="--i:1"><span class="conta__icone">PJ</span><span class="conta__txt"><b>Conta empresa</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal">R$ 3.180,23</span></li>
+            <li class="conta" style="--i:2"><span class="conta__icone">$</span><span class="conta__txt"><b>Dinheiro</b><small>lançado pelo WhatsApp</small></span><span class="conta__valor metal">R$ 240,00</span></li>
+          </ul>
+          <p class="contas__total"><span>Total nas contas</span><b class="metal">R$ 8.660,35</b></p>
+        </div>
+        <div class="cartao cartao--faturas">
+          <p class="cartao__rotulo">Faturas dos cartões</p>
+          <div class="fatura" style="--i:0;--p:37%">
+            <div class="fatura__cab"><b>Cartão pessoal</b><span>vence dia 5</span></div>
+            <p class="fatura__valor metal">R$ 1.842,30</p>
+            <span class="fatura__barra"><span></span></span>
+            <p class="fatura__rod"><span>fecha dia 28</span><span>37% do limite</span></p>
+          </div>
+          <div class="fatura" style="--i:1;--p:19%">
+            <div class="fatura__cab"><b>Cartão empresa</b><span>vence dia 1</span></div>
+            <p class="fatura__valor metal">R$ 960,15</p>
+            <span class="fatura__barra"><span></span></span>
+            <p class="fatura__rod"><span>fecha dia 24</span><span>19% do limite</span></p>
+          </div>
+        </div>
+        <div class="cartao cartao--importar">
+          <p class="cartao__rotulo">Importar extrato</p>
+          <div class="importar">
+            <span class="importar__arquivo">extrato-novembro.ofx</span>
+            <span class="importar__barra"><span></span></span>
+            <p><b class="is-entrada">128 lançamentos</b> conferidos · 3 duplicados ignorados</p>
+          </div>
+        </div>
+        <div class="cartao cartao--parcelas">
+          <p class="cartao__rotulo">Parcelas</p>
+          <ul class="parcelas" role="list">
+            <li style="--i:0"><span>Notebook</span><small>3 de 10</small><b>R$ 412,90</b></li>
+            <li style="--i:1"><span>Curso online</span><small>2 de 6</small><b>R$ 149,00</b></li>
+            <li style="--i:2"><span>Pneus</span><small>4 de 4</small><b>R$ 220,00</b></li>
+          </ul>
+        </div>
+        <div class="painel__vazio" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="painel tela" data-tela="Limites">
+      <div class="painel__topo">
+        <span class="painel__marca"><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg><em>Limites e alertas</em></span>
+        <span class="painel__mes">‹ Novembro 2026 ›</span>
+      </div>
+      <div class="painel__grade painel__grade--limites">
+        <div class="cartao cartao--limites">
+          <p class="cartao__rotulo">Limites por categoria</p>
+          <ul class="limites" role="list">
+            <li class="limite is-perigo" style="--cor:#a855f7;--p:100%;--i:0"><span class="limite__nome"><i></i>Lazer</span><span class="limite__pct">104%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite is-atencao" style="--cor:#f59e0b;--p:86%;--i:1"><span class="limite__nome"><i></i>Restaurantes</span><span class="limite__pct">86%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#84cc16;--p:64%;--i:2"><span class="limite__nome"><i></i>Mercado</span><span class="limite__pct">64%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#38bdf8;--p:48%;--i:3"><span class="limite__nome"><i></i>Transporte</span><span class="limite__pct">48%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#ec4899;--p:31%;--i:4"><span class="limite__nome"><i></i>Assinaturas</span><span class="limite__pct">31%</span><span class="limite__barra"><span></span></span></li>
+          </ul>
+        </div>
+        <div class="cartao cartao--alertas">
+          <p class="cartao__rotulo">Alertas</p>
+          <ul class="alertas" role="list">
+            <li class="alerta is-perigo" style="--i:0"><i></i><span><b>Lazer passou do limite</b><small>R$ 26,40 acima do combinado</small></span></li>
+            <li class="alerta is-atencao" style="--i:1"><i></i><span><b>Restaurantes em 86%</b><small>faltam R$ 84,20 para o limite</small></span></li>
+            <li class="alerta" style="--i:2"><i></i><span><b>Fatura vence em 3 dias</b><small>Cartão pessoal · R$ 1.842,30</small></span></li>
+          </ul>
+        </div>
+        <div class="cartao cartao--previsao">
+          <p class="cartao__rotulo">Previsão do mês</p>
+          <p class="cartao__medio metal">R$ 3.540,00</p>
+          <p class="previsao__txt">Nesse ritmo, novembro fecha <b class="is-atencao-txt">7% acima</b> da média dos últimos 6 meses.</p>
+          <span class="previsao__barra"><span class="previsao__feito"></span><span class="previsao__falta"></span></span>
+          <p class="fatura__rod"><span>gasto até hoje</span><span>previsto</span></p>
+        </div>
+        <div class="cartao cartao--maiores">
+          <p class="cartao__rotulo">Maiores gastos</p>
+          <ul class="parcelas" role="list">
+            <li style="--i:0"><span>Aluguel</span><small>Casa</small><b>R$ 1.020,00</b></li>
+            <li style="--i:1"><span>Supermercado</span><small>Mercado</small><b>R$ 214,60</b></li>
+            <li style="--i:2"><span>Jantar</span><small>Restaurantes</small><b>R$ 186,00</b></li>
+          </ul>
+        </div>
+        <div class="painel__vazio" aria-hidden="true"></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="telas__nav" role="tablist" aria-label="Telas do Assessor">
+      <button type="button" role="tab" class="telas__aba is-ativa" aria-selected="true" data-ir="0"><span>Painel</span><i></i></button>
+      <button type="button" role="tab" class="telas__aba" aria-selected="false" data-ir="1"><span>Bancos e cartões</span><i></i></button>
+      <button type="button" role="tab" class="telas__aba" aria-selected="false" data-ir="2"><span>Limites e alertas</span><i></i></button>
+    </div>
+
+    <div class="celular" aria-hidden="true">
+      <div class="celular__tela">
+        <p class="chat__cab"><span class="chat__avatar"><svg class="logo" viewBox="0 0 164.8 62.95"><use href="#logo-blinx"/></svg></span><span><b>Blinx Assessor</b><small>online</small></span></p>
+        <p class="bolha bolha--eu"><span class="bolha__audio"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>0:04</p>
+        <p class="bolha"><b>✓ Lançado</b>Posto de combustível<br><span>R$ 45,00 · Transporte · Cartão</span></p>
+        <p class="bolha bolha--eu">quanto gastei essa semana?</p>
+        <p class="bolha">Nesta semana: <b>R$ 612,40</b><br><span>Mercado lidera, com R$ 214,60.</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="assessor__nota">Telas do Blinx Assessor, com dados ilustrativos.</p>
+</section>
+
+
+    <!-- 8. FECHO: a chamada no lugar do domínio, com o ponto que respira -->
+<section class="fecho" id="contato" data-secao="fecho" data-revela>
+  <div class="fecho__nome">
+    <span class="ponto ponto--vivo fecho__ponto" aria-hidden="true"></span>
+    <p class="fecho__dominio" data-ajusta>vamos crescer?</p>
+  </div>
+  <div class="fecho__linha" data-revela>
+    <div class="fecho__contato">
+      <p class="fecho__frase">Conte por onde começar.</p>
+      <div class="icones">
+        <a class="icone" href="https://wa.me/5519992890498" target="_blank" rel="noopener" aria-label="WhatsApp (19) 99289-0498" title="WhatsApp (19) 99289-0498"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 19.4l1.1-3.5a8 8 0 1 1 2.9 2.6z"/><path class="cheio" d="M9.3 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.2.7l-.4.5c.4.9 1.1 1.6 2 2l.5-.4c.2-.2.5-.3.7-.2l1.4.6c.3.1.4.3.4.5v.4c0 .3-.1.6-.5.8-.6.3-1.6.4-3-.4a7.6 7.6 0 0 1-3-3c-.7-1.3-.6-2.3-.2-2.8z"/></svg></a>
+        <a class="icone" href="https://www.instagram.com/blinxmkt/" target="_blank" rel="noopener" aria-label="Instagram @blinxmkt" title="Instagram @blinxmkt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle class="cheio" cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a class="icone" href="mailto:jjluuis@icloud.com" aria-label="E-mail jjluuis@icloud.com" title="jjluuis@icloud.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg></a>
+      </div>
+    </div>
+    <div class="fecho__acoes">
+      <a class="botao" href="https://wa.me/5519992890498" target="_blank" rel="noopener"><span class="rola" data-texto="Chamar no WhatsApp">Chamar no WhatsApp</span></a>
+      <a class="botao-seta" href="#migracao" aria-label="Pedir diagnóstico">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="rodape">
+  <div class="rodape__topo">
+    <a class="rodape__status" href="#contato">
+      <span class="ponto ponto--vivo" aria-hidden="true"></span>
+      <span>Pedir um diagnóstico</span>
+    </a>
+    <nav class="rodape__cols" aria-label="Rodapé">
+      <div class="rodape__col">
+        <p class="rodape__titulo">Frentes</p>
+        <a class="link" href="#planos">Estratégia e conteúdo</a>
+        <a class="link" href="#planos">Tráfego pago</a>
+        <a class="link" href="#suporte">Comercial</a>
+      </div>
+      <div class="rodape__col">
+        <p class="rodape__titulo">Produção</p>
+        <a class="link" href="#planos">Vídeo</a>
+        <a class="link" href="#planos">Sites e lojas</a>
+        <a class="link" href="#regioes">Onde atendemos</a>
+      </div>
+      <div class="rodape__col">
+        <p class="rodape__titulo">Blinx</p>
+        <a class="link" href="#migracao">Diagnóstico</a>
+        <a class="link" href="https://blinxassessor.up.railway.app" target="_blank" rel="noopener">Blinx Assessor</a>
+      </div>
+      <div class="rodape__col">
+        <p class="rodape__titulo">Contato</p>
+        <div class="icones">
+          <a class="icone" href="https://wa.me/5519992890498" target="_blank" rel="noopener" aria-label="WhatsApp (19) 99289-0498" title="WhatsApp (19) 99289-0498"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 19.4l1.1-3.5a8 8 0 1 1 2.9 2.6z"/><path class="cheio" d="M9.3 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.2.7l-.4.5c.4.9 1.1 1.6 2 2l.5-.4c.2-.2.5-.3.7-.2l1.4.6c.3.1.4.3.4.5v.4c0 .3-.1.6-.5.8-.6.3-1.6.4-3-.4a7.6 7.6 0 0 1-3-3c-.7-1.3-.6-2.3-.2-2.8z"/></svg></a>
+          <a class="icone" href="https://www.instagram.com/blinxmkt/" target="_blank" rel="noopener" aria-label="Instagram @blinxmkt" title="Instagram @blinxmkt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle class="cheio" cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a class="icone" href="mailto:jjluuis@icloud.com" aria-label="E-mail jjluuis@icloud.com" title="jjluuis@icloud.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg></a>
+        </div>
+        <p class="rodape__contato"><span>(19) 99289-0498</span><span>@blinxmkt</span></p>
+      </div>
+    </nav>
+  </div>
+  <div class="rodape__base">
+    <p class="rodape__legal"><span>© 2026 Blinx</span><span class="rodape__sep" aria-hidden="true"> · </span><span>CNPJ 59.689.818/0001-06</span></p>
+    <div class="rodape__base-links">
+      <a class="link" href="#topo">Voltar ao topo</a>
+    </div>
+  </div>
+  <p class="palavra rodape__palavra" aria-hidden="true" data-palavra><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg></p>
+</footer>
+
+
+  <div class="barra" aria-hidden="true"><span class="barra__polegar"></span></div>
+
+  <svg class="filtros" aria-hidden="true" width="0" height="0">
+    <filter id="borrao-x" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0 0"/>
+    </filter>
+  </svg>
+
+</body>
+</html>
