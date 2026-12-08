@@ -17,8 +17,8 @@
     })();
   </script>
   <style>html{background:#0e0d0c}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
-  <script type="module" crossorigin src="./assets/index-CPOyuu0m.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B4d8L1t9.css">
+  <script type="module" crossorigin src="./assets/index-BxNWpkpN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl3etVcO.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -264,7 +264,12 @@
       <span class="linha"><span>Controle financeiro</span></span>
       <span class="linha"><span>com Blinx Intelligence.</span></span>
     </h2>
-    <p class="corpo">O Blinx Assessor anota cada gasto que você manda pelo WhatsApp, separa por categoria e mostra o mês inteiro num painel: saldo, ritmo, faturas e onde o dinheiro foi.</p>
+    <!-- uma mensagem por tela do carrossel: troca junto com a tela da direita (assessor.js) -->
+    <div class="assessor__mensagens" aria-live="polite">
+      <p class="corpo assessor__msg is-ativa" data-msg="0">O Blinx Assessor anota cada gasto que você manda pelo WhatsApp, separa por categoria e mostra o mês inteiro num painel: saldo, ritmo, faturas e onde o dinheiro foi.</p>
+      <p class="corpo assessor__msg" data-msg="1"><b>Pessoa física e empresa no mesmo assessor.</b> Conecte contas e cartões pelo Open Finance e veja o que acontece em cada um, separado: saldo, faturas, parcelas e extratos.</p>
+      <p class="corpo assessor__msg" data-msg="2"><b>Limites que avisam antes.</b> Defina quanto quer gastar em cada categoria e acompanhe os alertas, a previsão do mês e os maiores gastos, antes de o mês fechar.</p>
+    </div>
     <ul class="assessor__planos" role="list">
       <li><span>WhatsApp</span><b>R$ 9,90<small>/mês</small></b></li>
       <li><span>Completo</span><b>R$ 19,90<small>/mês</small></b></li>
@@ -285,16 +290,16 @@
       <div class="painel__grade">
         <div class="cartao cartao--saldo">
           <p class="cartao__rotulo">Saldo em conta</p>
-          <p class="cartao__grande metal" data-conta="8420.35">R$ 8.420,35</p>
+          <p class="cartao__grande metal" data-conta="8420.35" data-saldo>R$ 8.420,35</p>
           <div class="saldo__linhas">
             <p><span>Entradas</span><b class="is-entrada" data-conta="6150">R$ 6.150,00</b></p>
-            <p><span>Gastos</span><b data-conta="3284.90">R$ 3.284,90</b></p>
-            <p><span>Saldo do mês</span><b class="is-entrada" data-conta="2865.10" data-sinal="+">+ R$ 2.865,10</b></p>
+            <p><span>Gastos</span><b data-conta="3284.90" data-gastos>R$ 3.284,90</b></p>
+            <p><span>Saldo do mês</span><b class="is-entrada" data-conta="2865.10" data-sinal="+" data-saldo-mes>+ R$ 2.865,10</b></p>
           </div>
         </div>
         <div class="cartao cartao--ritmo">
           <div class="cartao__cab"><p class="cartao__rotulo">Gasto em novembro</p><p class="cartao__tag">dia a dia</p></div>
-          <p class="cartao__medio metal" data-conta="3284.90">R$ 3.284,90</p>
+          <p class="cartao__medio metal" data-conta="3284.90" data-gastos>R$ 3.284,90</p>
           <svg class="ritmo" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="ritmo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cacf" stop-opacity=".28"/><stop offset="1" stop-color="#c9cacf" stop-opacity="0"/></linearGradient></defs>
             <line class="ritmo__media" x1="8" x2="592" y1="33.6" y2="33.6"/>
@@ -307,23 +312,23 @@
         <div class="cartao cartao--cats">
           <p class="cartao__rotulo">Gastos por categoria</p>
           <ul class="cats" role="list">
-            <li class="cat" style="--cor:#a855f7;--p:100.0%;--i:0"><span class="cat__nome"><i></i>Casa</span><span class="cat__valor">R$ 1.020,00</span><span class="cat__barra"><span></span></span></li>
-            <li class="cat" style="--cor:#84cc16;--p:82.6%;--i:1"><span class="cat__nome"><i></i>Mercado</span><span class="cat__valor">R$ 842,30</span><span class="cat__barra"><span></span></span></li>
-            <li class="cat" style="--cor:#f59e0b;--p:50.7%;--i:2"><span class="cat__nome"><i></i>Restaurantes</span><span class="cat__valor">R$ 516,80</span><span class="cat__barra"><span></span></span></li>
-            <li class="cat" style="--cor:#38bdf8;--p:38.2%;--i:3"><span class="cat__nome"><i></i>Transporte</span><span class="cat__valor">R$ 389,40</span><span class="cat__barra"><span></span></span></li>
-            <li class="cat" style="--cor:#f43f5e;--p:34.1%;--i:4"><span class="cat__nome"><i></i>Saúde</span><span class="cat__valor">R$ 347,70</span><span class="cat__barra"><span></span></span></li>
-            <li class="cat" style="--cor:#ec4899;--p:16.5%;--i:5"><span class="cat__nome"><i></i>Assinaturas</span><span class="cat__valor">R$ 168,70</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#a855f7;--p:100.0%;--i:0"><span class="cat__nome"><i></i>Casa</span><span class="cat__valor" data-conta="1020.00">R$ 1.020,00</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#84cc16;--p:82.6%;--i:1"><span class="cat__nome"><i></i>Mercado</span><span class="cat__valor" data-conta="842.30">R$ 842,30</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#f59e0b;--p:50.7%;--i:2"><span class="cat__nome"><i></i>Restaurantes</span><span class="cat__valor" data-conta="516.80">R$ 516,80</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#38bdf8;--p:38.2%;--i:3"><span class="cat__nome"><i></i>Transporte</span><span class="cat__valor" data-conta="389.40">R$ 389,40</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#f43f5e;--p:34.1%;--i:4"><span class="cat__nome"><i></i>Saúde</span><span class="cat__valor" data-conta="347.70">R$ 347,70</span><span class="cat__barra"><span></span></span></li>
+            <li class="cat" style="--cor:#ec4899;--p:16.5%;--i:5"><span class="cat__nome"><i></i>Assinaturas</span><span class="cat__valor" data-conta="168.70">R$ 168,70</span><span class="cat__barra"><span></span></span></li>
           </ul>
         </div>
         <div class="cartao cartao--lanc">
           <p class="cartao__rotulo">Lançamentos</p>
-          <ul class="lancs" role="list">
-            <li class="lanc" style="--cor:#38bdf8;--i:0"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Posto de combustível</b><small>Transporte · Hoje</small></span><span class="lanc__valor">− R$ 45,00</span></li>
-            <li class="lanc" style="--cor:#f59e0b;--i:1"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Padaria</b><small>Restaurantes · Hoje</small></span><span class="lanc__valor">− R$ 18,50</span></li>
-            <li class="lanc" style="--cor:#4ade9a;--i:2"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Pix recebido</b><small>Entrada · Ontem</small></span><span class="lanc__valor is-entrada">+ R$ 1.250,00</span></li>
-            <li class="lanc" style="--cor:#84cc16;--i:3"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Supermercado</b><small>Mercado · Ontem</small></span><span class="lanc__valor">− R$ 214,60</span></li>
-            <li class="lanc" style="--cor:#ec4899;--i:4"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Streaming</b><small>Assinaturas · Ontem</small></span><span class="lanc__valor">− R$ 55,90</span></li>
-            <li class="lanc" style="--cor:#f43f5e;--i:5"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Farmácia</b><small>Saúde · 28 nov</small></span><span class="lanc__valor">− R$ 87,40</span></li>
+          <ul class="lancs" role="list" data-feed>
+            <li class="lanc" style="--cor:#38bdf8;--i:0"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Posto de combustível</b><small>Transporte · Hoje</small></span><span class="lanc__valor" data-conta="45.00" data-sinal="−">− R$ 45,00</span></li>
+            <li class="lanc" style="--cor:#f59e0b;--i:1"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Padaria</b><small>Restaurantes · Hoje</small></span><span class="lanc__valor" data-conta="18.50" data-sinal="−">− R$ 18,50</span></li>
+            <li class="lanc" style="--cor:#4ade9a;--i:2"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Pix recebido</b><small>Entrada · Ontem</small></span><span class="lanc__valor is-entrada" data-conta="1250.00" data-sinal="+">+ R$ 1.250,00</span></li>
+            <li class="lanc" style="--cor:#84cc16;--i:3"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Supermercado</b><small>Mercado · Ontem</small></span><span class="lanc__valor" data-conta="214.60" data-sinal="−">− R$ 214,60</span></li>
+            <li class="lanc" style="--cor:#ec4899;--i:4"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Streaming</b><small>Assinaturas · Ontem</small></span><span class="lanc__valor" data-conta="55.90" data-sinal="−">− R$ 55,90</span></li>
+            <li class="lanc" style="--cor:#f43f5e;--i:5"><span class="lanc__ponto"></span><span class="lanc__txt"><b>Farmácia</b><small>Saúde · 28 nov</small></span><span class="lanc__valor" data-conta="87.40" data-sinal="−">− R$ 87,40</span></li>
           </ul>
         </div>
         <div class="cartao cartao--meses">
@@ -343,29 +348,29 @@
     <div class="painel tela" data-tela="Bancos">
       <div class="painel__topo">
         <span class="painel__marca"><svg class="logo" viewBox="0 0 164.8 62.95" aria-hidden="true"><use href="#logo-blinx"/></svg><em>Bancos e cartões</em></span>
-        <span class="painel__mes"><i class="vivo"></i> Open Finance · sincronizado 19:40</span>
+        <span class="painel__mes" data-sync><i class="vivo"></i> <span data-sync-txt>Open Finance · sincronizado 19:40</span></span>
       </div>
       <div class="painel__grade painel__grade--bancos">
         <div class="cartao cartao--contas">
           <p class="cartao__rotulo">Bancos conectados</p>
           <ul class="contas" role="list">
-            <li class="conta" style="--i:0"><span class="conta__icone">PF</span><span class="conta__txt"><b>Conta pessoal</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal">R$ 5.240,12</span></li>
-            <li class="conta" style="--i:1"><span class="conta__icone">PJ</span><span class="conta__txt"><b>Conta empresa</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal">R$ 3.180,23</span></li>
-            <li class="conta" style="--i:2"><span class="conta__icone">$</span><span class="conta__txt"><b>Dinheiro</b><small>lançado pelo WhatsApp</small></span><span class="conta__valor metal">R$ 240,00</span></li>
+            <li class="conta" style="--i:0"><span class="conta__icone">PF</span><span class="conta__txt"><b>Conta pessoal</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal" data-conta="5240.12">R$ 5.240,12</span></li>
+            <li class="conta" style="--i:1"><span class="conta__icone">PJ</span><span class="conta__txt"><b>Conta empresa</b><small>atualizada hoje, 19:40</small></span><span class="conta__valor metal" data-conta="3180.23">R$ 3.180,23</span></li>
+            <li class="conta" style="--i:2"><span class="conta__icone">$</span><span class="conta__txt"><b>Dinheiro</b><small>lançado pelo WhatsApp</small></span><span class="conta__valor metal" data-conta="240.00">R$ 240,00</span></li>
           </ul>
-          <p class="contas__total"><span>Total nas contas</span><b class="metal">R$ 8.660,35</b></p>
+          <p class="contas__total"><span>Total nas contas</span><b class="metal" data-conta="8660.35">R$ 8.660,35</b></p>
         </div>
         <div class="cartao cartao--faturas">
           <p class="cartao__rotulo">Faturas dos cartões</p>
           <div class="fatura" style="--i:0;--p:37%">
             <div class="fatura__cab"><b>Cartão pessoal</b><span>vence dia 5</span></div>
-            <p class="fatura__valor metal">R$ 1.842,30</p>
+            <p class="fatura__valor metal" data-conta="1842.30">R$ 1.842,30</p>
             <span class="fatura__barra"><span></span></span>
             <p class="fatura__rod"><span>fecha dia 28</span><span>37% do limite</span></p>
           </div>
           <div class="fatura" style="--i:1;--p:19%">
             <div class="fatura__cab"><b>Cartão empresa</b><span>vence dia 1</span></div>
-            <p class="fatura__valor metal">R$ 960,15</p>
+            <p class="fatura__valor metal" data-conta="960.15">R$ 960,15</p>
             <span class="fatura__barra"><span></span></span>
             <p class="fatura__rod"><span>fecha dia 24</span><span>19% do limite</span></p>
           </div>
@@ -381,9 +386,9 @@
         <div class="cartao cartao--parcelas">
           <p class="cartao__rotulo">Parcelas</p>
           <ul class="parcelas" role="list">
-            <li style="--i:0"><span>Notebook</span><small>3 de 10</small><b>R$ 412,90</b></li>
-            <li style="--i:1"><span>Curso online</span><small>2 de 6</small><b>R$ 149,00</b></li>
-            <li style="--i:2"><span>Pneus</span><small>4 de 4</small><b>R$ 220,00</b></li>
+            <li style="--i:0"><span>Notebook</span><small>3 de 10</small><b data-conta="412.90">R$ 412,90</b></li>
+            <li style="--i:1"><span>Curso online</span><small>2 de 6</small><b data-conta="149.00">R$ 149,00</b></li>
+            <li style="--i:2"><span>Pneus</span><small>4 de 4</small><b data-conta="220.00">R$ 220,00</b></li>
           </ul>
         </div>
         <div class="painel__vazio" aria-hidden="true"></div>
@@ -398,11 +403,11 @@
         <div class="cartao cartao--limites">
           <p class="cartao__rotulo">Limites por categoria</p>
           <ul class="limites" role="list">
-            <li class="limite is-perigo" style="--cor:#a855f7;--p:100%;--i:0"><span class="limite__nome"><i></i>Lazer</span><span class="limite__pct">104%</span><span class="limite__barra"><span></span></span></li>
-            <li class="limite is-atencao" style="--cor:#f59e0b;--p:86%;--i:1"><span class="limite__nome"><i></i>Restaurantes</span><span class="limite__pct">86%</span><span class="limite__barra"><span></span></span></li>
-            <li class="limite" style="--cor:#84cc16;--p:64%;--i:2"><span class="limite__nome"><i></i>Mercado</span><span class="limite__pct">64%</span><span class="limite__barra"><span></span></span></li>
-            <li class="limite" style="--cor:#38bdf8;--p:48%;--i:3"><span class="limite__nome"><i></i>Transporte</span><span class="limite__pct">48%</span><span class="limite__barra"><span></span></span></li>
-            <li class="limite" style="--cor:#ec4899;--p:31%;--i:4"><span class="limite__nome"><i></i>Assinaturas</span><span class="limite__pct">31%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite is-perigo" style="--cor:#a855f7;--p:100%;--i:0"><span class="limite__nome"><i></i>Lazer</span><span class="limite__pct" data-num="104" data-suf="%">104%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite is-atencao" style="--cor:#f59e0b;--p:86%;--i:1"><span class="limite__nome"><i></i>Restaurantes</span><span class="limite__pct" data-num="86" data-suf="%">86%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#84cc16;--p:64%;--i:2"><span class="limite__nome"><i></i>Mercado</span><span class="limite__pct" data-num="64" data-suf="%">64%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#38bdf8;--p:48%;--i:3"><span class="limite__nome"><i></i>Transporte</span><span class="limite__pct" data-num="48" data-suf="%">48%</span><span class="limite__barra"><span></span></span></li>
+            <li class="limite" style="--cor:#ec4899;--p:31%;--i:4"><span class="limite__nome"><i></i>Assinaturas</span><span class="limite__pct" data-num="31" data-suf="%">31%</span><span class="limite__barra"><span></span></span></li>
           </ul>
         </div>
         <div class="cartao cartao--alertas">
@@ -415,7 +420,7 @@
         </div>
         <div class="cartao cartao--previsao">
           <p class="cartao__rotulo">Previsão do mês</p>
-          <p class="cartao__medio metal">R$ 3.540,00</p>
+          <p class="cartao__medio metal" data-conta="3540.00">R$ 3.540,00</p>
           <p class="previsao__txt">Nesse ritmo, novembro fecha <b class="is-atencao-txt">7% acima</b> da média dos últimos 6 meses.</p>
           <span class="previsao__barra"><span class="previsao__feito"></span><span class="previsao__falta"></span></span>
           <p class="fatura__rod"><span>gasto até hoje</span><span>previsto</span></p>
@@ -423,9 +428,9 @@
         <div class="cartao cartao--maiores">
           <p class="cartao__rotulo">Maiores gastos</p>
           <ul class="parcelas" role="list">
-            <li style="--i:0"><span>Aluguel</span><small>Casa</small><b>R$ 1.020,00</b></li>
-            <li style="--i:1"><span>Supermercado</span><small>Mercado</small><b>R$ 214,60</b></li>
-            <li style="--i:2"><span>Jantar</span><small>Restaurantes</small><b>R$ 186,00</b></li>
+            <li style="--i:0"><span>Aluguel</span><small>Casa</small><b data-conta="1020.00">R$ 1.020,00</b></li>
+            <li style="--i:1"><span>Supermercado</span><small>Mercado</small><b data-conta="214.60">R$ 214,60</b></li>
+            <li style="--i:2"><span>Jantar</span><small>Restaurantes</small><b data-conta="186.00">R$ 186,00</b></li>
           </ul>
         </div>
         <div class="painel__vazio" aria-hidden="true"></div>
@@ -445,7 +450,7 @@
         <p class="bolha bolha--eu"><span class="bolha__audio"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>0:04</p>
         <p class="bolha"><b>✓ Lançado</b>Posto de combustível<br><span>R$ 45,00 · Transporte · Cartão</span></p>
         <p class="bolha bolha--eu">quanto gastei essa semana?</p>
-        <p class="bolha">Nesta semana: <b>R$ 612,40</b><br><span>Mercado lidera, com R$ 214,60.</span></p>
+        <p class="bolha">Nesta semana: <b data-conta="612.40">R$ 612,40</b><br><span>Mercado lidera, com R$ 214,60.</span></p>
       </div>
     </div>
   </div>
